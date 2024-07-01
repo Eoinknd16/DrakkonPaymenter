@@ -8,7 +8,7 @@
     'divClass' => null,
     'hideRequiredIndicator' => false,
 ])
-<fieldset class="flex flex-col relative mt-3 w-full {{ $divClass ?? '' }}" wire:ignore>
+<fieldset class="flex flex-col relative mt-3 w-full {{ $divClass ?? '' }}">
     @if ($label)
         <legend>
             <label for="{{ $name }}"
