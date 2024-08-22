@@ -21,5 +21,4 @@ class EmailTemplate extends Model
         'cc' => 'array',
         'bcc' => 'array',
     ];
-    
 }
