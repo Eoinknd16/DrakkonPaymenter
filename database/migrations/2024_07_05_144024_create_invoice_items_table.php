@@ -17,7 +17,7 @@ return new class extends Migration
             $table->decimal('price', 17, 2);
             $table->integer('quantity')->default(1);
             $table->string('description')->nullable();
-            $table->foreignIdFor(\App\Models\Service::class)->nullable()->constrained()->cascadeOnDelete();
+            $table->nullableMorphs('reference');
             $table->timestamps();
         });
     }
