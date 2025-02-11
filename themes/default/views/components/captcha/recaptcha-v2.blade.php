@@ -4,9 +4,12 @@
 <script>
     function captchaOnload() {
         // On livewire validation error reset captcha
-        Livewire.hook('morph.updated', () => {
-            grecaptcha.reset();
-        });
+        Livewire.hook('request', ({
+            succeed,
+            fail
+        }) => {
+            succeed(() => grecaptcha.reset());
+        })
 
         grecaptcha.render('g-recaptcha', {
             sitekey: '{{ config('settings.captcha_site_key') }}',
