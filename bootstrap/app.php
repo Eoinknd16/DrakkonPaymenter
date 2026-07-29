@@ -35,7 +35,14 @@ return Application::configure(basePath: dirname(__DIR__))
             ImpersonateMiddleware::class,
             SetLocale::class,
         ]);
-    })
+$middleware->validateCsrfTokens(except: [
+            'quick-add',
+            'cart-data',
+            'cart-data/*',
+            'checkout-data',
+        ]);
+
+ })
     ->withEvents(discover: [
         __DIR__ . '/../app/Extensions',
         __DIR__ . '/../app/Listeners',

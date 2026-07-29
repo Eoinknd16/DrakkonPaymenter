@@ -28,6 +28,7 @@ Route::group(['prefix' => 'cart-data'], function () {
     Route::post('/coupon', [\App\Http\Controllers\Drakkon\CartApiController::class, 'applyCoupon'])->name('cart-data.apply-coupon');
     Route::post('/coupon/remove', [\App\Http\Controllers\Drakkon\CartApiController::class, 'removeCoupon'])->name('cart-data.remove-coupon');
 });
+Route::post('/checkout-data', [\App\Http\Controllers\Drakkon\CheckoutController::class, 'checkout'])->name('checkout-data');
 Route::post('/quick-add', [\App\Http\Controllers\Drakkon\QuickAddController::class, 'add'])->name('quick-add');
 // Auth gate in front of Passport's authorize endpoint: forces login first
 // (correctly capturing the intended URL), then forwards on to the real
