@@ -20,6 +20,7 @@ Route::post('/oauth/token', [
 ]);
 
 Route::get('/me', [ProfileController::class, 'me'])->middleware(['auth:api', 'scope:profile']);
+Route::get('/drakkon/dashboard', [\App\Http\Controllers\Drakkon\OAuthDashboardController::class, 'show'])->middleware(['auth:api', 'scope:services,invoices']);
 
 Route::group(['middleware' => ['api.admin'], 'prefix' => 'v1/admin', 'as' => 'api.v1.admin.'], function () {
     Route::apiResources([

@@ -64,7 +64,7 @@ class Login extends Component
         $loginAction->execute($user, $this->remember);
 
         $intendedUrl = session()->pull('url.intended', default: route('dashboard'));
-        $isAdminRoute = str_starts_with($intendedUrl, url('/admin'));
+	$isAdminRoute = str_starts_with($intendedUrl, url('/admin')) || str_contains($intendedUrl, '/oauth');
 
         // Redirect normally if it is an admin route, otherwise navigate using livewire
         return $this->redirect($intendedUrl, navigate: !$isAdminRoute);

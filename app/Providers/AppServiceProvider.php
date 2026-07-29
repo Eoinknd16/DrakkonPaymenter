@@ -192,7 +192,13 @@ class AppServiceProvider extends ServiceProvider
         });
         Passport::useClientModel(OauthClient::class);
         Passport::ignoreRoutes();
-        Passport::tokensCan(ScopeRegistry::getAll());
+        
+	ScopeRegistry::addMany([
+            'services' => 'View your servers and their status',
+            'invoices' => 'View your invoices',
+        ]);
+
+	Passport::tokensCan(ScopeRegistry::getAll());
         Passport::authorizationView('vendor.passport.authorize');
         Passport::$validateKeyPermissions = false;
 

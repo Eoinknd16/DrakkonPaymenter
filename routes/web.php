@@ -21,7 +21,12 @@ Route::get('/', Home::class)->name('home');
 
 // Public, unauthenticated catalogue for the Drakkon storefront.
 Route::get('/public-products', [PublicProductController::class, 'index'])->name('public-products');
-
+// Auth gate in front of Passport's authorize endpoint: forces login first
+// (correctly capturing the intended URL), then forwards on to the real
+// authorize page once authenticated.
+Route::get('/oauth-login', function () {
+    return redirect('https://billing.drakkon-hosting.com/oauth/authorize?' . request()->getQueryString());
+})->middleware(['web', 'auth'])->name('oauth-login-gate');
 // Destroy the session and log out the user.
 // auth()->logout();
 // Authorization routes
@@ -88,6 +93,6 @@ Route::group([
     Route::get('/oauth/authorize', [
         'uses' => 'Laravel\Passport\Http\Controllers\AuthorizationController@authorize',
         'as' => 'x.authorize',
-        'middleware' => 'web',
+        'middleware' => ['web', 'auth'],
     ]);
 });
