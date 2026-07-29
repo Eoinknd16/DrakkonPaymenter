@@ -32,6 +32,14 @@ class Product extends Model implements Auditable
     }
 
     /**
+     * Get the Drakkon infrastructure type of the product.
+     */
+    public function infraType(): BelongsTo
+    {
+        return $this->belongsTo(\App\Models\DrakkonInfraType::class, 'drakkon_infra_type_id');
+    }
+
+    /**
      * Get the configurable options of the product.
      */
     public function configOptions(): HasManyThrough

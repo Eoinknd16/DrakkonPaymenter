@@ -102,6 +102,24 @@ class ProductResource extends Resource
                                     ->preload()
                                     ->createOptionForm(fn (Schema $schema) => CategoryResource::form($schema))
                                     ->required(),
+                                Select::make('drakkon_infra_type_id')
+                                    ->label('Infrastructure Type')
+                                    ->relationship('infraType', 'name')
+                                    ->searchable()
+                                    ->preload()
+                                    ->createOptionForm([
+                                        TextInput::make('name')->required(),
+                                    ])
+                                    ->placeholder('e.g. ARM shared pool'),
+                                Select::make('drakkon_status')
+                                    ->label('Availability status')
+                                    ->options([
+                                        'available' => 'Available',
+                                        'coming_soon' => 'Coming soon',
+                                    ])
+                                    ->default('available')
+                                    ->required()
+                                    ->helperText('Use "Coming soon" for products not yet launched. Set Stock to 0 above to mark an already-launched product as out of stock.'),
                             ]),
                         Tab::make('Pricing')
                             ->schema([self::plan()]),

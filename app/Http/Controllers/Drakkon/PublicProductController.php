@@ -27,7 +27,9 @@ class PublicProductController extends Controller
                     'name' => $product->name,
                     'slug' => $product->slug,
                     'price' => (string) $product->price()->formatted->price,
-                    'available' => $product->stock !== 0 && $product->price()->available,
+                    'in_stock' => $product->stock !== 0,
+                    'launched' => $product->drakkon_status === 'available',
+                    'infra' => $product->infraType?->name,
                     'specs' => $this->parseSpecs($product->description),
                 ];
             })->values();
