@@ -1,11 +1,11 @@
-<div class="container mt-14">
+<div class="container mt-14 mb-20">
     <x-navigation.breadcrumb />
-    <div class="px-2">
+    <div class="mt-4">
         @if($setupModalVisible)
         <x-modal :title="__('account.payment_methods')" open="true">
             <x-slot name="closeTrigger">
                 <div class="flex gap-4">
-                    <button wire:click="$set('setupModalVisible', false)" class="text-primary-100">
+                    <button wire:click="$set('setupModalVisible', false)" class="text-muted">
                         <x-ri-close-fill class="size-6" />
                     </button>
                 </div>
@@ -34,7 +34,7 @@
                 <x-slot name="closeTrigger">
                     <div class="flex gap-4">
                         <button wire:confirm="Are you sure?" wire:click="cancelSetup" wire:loading.attr="disabled"
-                            wire:target="cancelSetup" class="text-primary-100">
+                            wire:target="cancelSetup" class="text-muted">
                             <x-ri-close-fill class="size-6" />
                         </button>
                     </div>
@@ -45,8 +45,8 @@
         @endif
         <div class="flex items-center justify-between mb-4">
             <div>
-                <h3 class="text-2xl font-bold">{{ __('account.saved_payment_methods') }}</h3>
-                <p class="text-sm text-base/70">{{ __('account.saved_payment_methods_description') }}</p>
+                <h3 class="text-xl font-bold">{{ __('account.saved_payment_methods') }}</h3>
+                <p class="text-sm text-muted">{{ __('account.saved_payment_methods_description') }}</p>
             </div>
             @if(count($this->gateways) > 0)
             <x-button.primary class="h-fit !w-fit" wire:click="$set('setupModalVisible', true)"
@@ -63,24 +63,24 @@
 
         @if($groupedAgreements->count() > 0)
         @foreach($groupedAgreements as $gatewayName => $agreements)
-        <div class="flex items-center justify-between mb-6">
-            <div class="flex items-center gap-3 mt-8">
-                <div class="bg-background-secondary border border-neutral rounded-lg overflow-hidden size-9 flex items-center justify-center">
+        <div class="flex items-center justify-between mb-4 mt-6">
+            <div class="flex items-center gap-3">
+                <div class="bg-background border border-neutral rounded-lg overflow-hidden size-9 flex items-center justify-center">
                     @if($agreements->first()?->gateway?->meta?->icon)
                     <img src="{{ $agreements->first()->gateway->meta->icon }}" alt="{{ $gatewayName }}" class="size-9" />
                     @else
                     <x-ri-secure-payment-line class="size-5 text-primary" />
                     @endif
                 </div>
-                <h2 class="text-xl font-semibold">{{ $gatewayName }}</h2>
+                <h2 class="text-sm font-bold">{{ $gatewayName }}</h2>
             </div>
-            <span class="bg-primary flex items-center justify-center font-semibold rounded-md size-5 text-sm text-white">
+            <span class="bg-primary flex items-center justify-center font-bold rounded size-6 text-sm text-inverted">
                 {{ $agreements->count() }}
             </span>
         </div>
 
         @foreach($agreements as $agreement)
-        <div class="bg-background-secondary border border-neutral p-4 rounded-lg mb-4 hover:bg-background-secondary/80 transition-colors">
+        <div class="bg-background-secondary border border-neutral hover:border-primary transition p-4 rounded-lg mb-3">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-4">
                     <div class="rounded-lg overflow-hidden flex items-center justify-center">
@@ -102,16 +102,16 @@
                         @endswitch
                     </div>
                     <div>
-                        <div class="font-semibold text-base">
+                        <div class="font-semibold text-sm">
                             {{ $agreement->name }}
                         </div>
                         @if($agreement->expiry)
-                        <div class="text-sm text-neutral-500">
+                        <div class="text-xs text-muted">
                             {{ __('account.expires', ['date' => \Carbon\Carbon::parse($agreement->expiry)->format('m/Y')]) }}
                         </div>
                         @endif
                         @if($agreement->services()->count() > 0)
-                        <div class="text-xs text-base/50 mt-1">
+                        <div class="text-xs text-muted mt-1">
                             {{ __('account.services_linked', ['count' => $agreement->services()->count()]) }}
                         </div>
                         @endif
@@ -134,52 +134,52 @@
         @endforeach
         @endforeach
         @else
-        <div class="bg-background-secondary border border-neutral p-6 rounded-lg text-center">
-            <x-ri-bank-card-line class="size-12 text-base/30 mx-auto mb-3" />
-            <p class="text-base/70 mb-4">{{ __('account.no_saved_payment_methods') }}</p>
+        <div class="bg-background-secondary border border-neutral p-8 rounded-lg text-center">
+            <x-ri-bank-card-line class="size-10 text-muted mx-auto mb-3" />
+            <p class="text-sm text-muted">{{ __('account.no_saved_payment_methods') }}</p>
         </div>
         @endif
 
-        <h3 class="text-lg font-bold pb-3 mt-8">{{ __('account.recent_transactions') }}</h3>
+        <h3 class="text-xs font-mono uppercase tracking-wider text-muted mb-3 mt-10">{{ __('account.recent_transactions') }}</h3>
         @foreach ($transactions as $transaction)
         <a href="{{ route('invoices.show', $transaction->invoice) }}" wire:navigate>
             <div
-                class="bg-background-secondary hover:bg-background-secondary/80 border border-neutral p-1 rounded-lg mb-4">
+                class="bg-background-secondary border border-neutral hover:border-primary transition p-3 rounded-lg mb-3">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-3">
-                        <div class="bg-secondary/10 p-2 rounded-lg">
-                            <x-ri-bill-line class="size-5 text-secondary" />
+                        <div class="bg-background p-2 rounded-lg border border-neutral">
+                            <x-ri-bill-line class="size-5 text-primary" />
                         </div>
-                        <span class="font-medium">
+                        <span class="font-medium text-sm">
                             {{ $transaction->transaction_id ? 'Transaction: ' . $transaction->transaction_id :
                             'Transaction ID N/A' }}
                         </span>
-                        <span class="text-base/50 font-semibold">
-                            <x-ri-circle-fill class="size-1 text-base/20" />
+                        <span class="text-muted">
+                            <x-ri-circle-fill class="size-1" />
                         </span>
-                        <span class="text-base text-sm">
+                        <span class="text-muted text-sm">
                             {{ $transaction->formattedAmount }}
                             using
                             {{ $transaction->gateway ? $transaction->gateway->name : 'N/A' }}
                         </span>
                     </div>
                     <div class="pr-2">
-                        <span class="text-sm text-base/70 mr-1">
+                        <span class="text-sm text-muted mr-1">
                             @if($transaction->status === \App\Enums\InvoiceTransactionStatus::Succeeded)
                             <span
-                                class="inline-flex items-center px-1 py-0.5 pr-1.5 rounded-full text-xs bg-green-100 text-green-800">
+                                class="inline-flex items-center px-1 py-0.5 pr-1.5 rounded-full text-xs bg-green-900/30 text-green-300">
                                 <x-ri-check-line class="size-3 mr-1" />
                                 {{ __('invoices.transaction_statuses.succeeded') }}
                             </span>
                             @elseif($transaction->status === \App\Enums\InvoiceTransactionStatus::Processing)
                             <span
-                                class="inline-flex items-center px-1 py-0.5 pr-1.5 rounded-full text-xs bg-yellow-100 text-yellow-800">
-                                <x-ri-loader-5-fill class="size-3 mr-1 fill-yellow-600 animate-spin" />
+                                class="inline-flex items-center px-1 py-0.5 pr-1.5 rounded-full text-xs bg-yellow-900/30 text-yellow-300">
+                                <x-ri-loader-5-fill class="size-3 mr-1 animate-spin" />
                                 {{ __('invoices.transaction_statuses.processing') }}
                             </span>
                             @elseif($transaction->status === \App\Enums\InvoiceTransactionStatus::Failed)
                             <span
-                                class="inline-flex items-center px-1 py-0.5 pr-1.5 rounded-full text-xs bg-red-100 text-red-800">
+                                class="inline-flex items-center px-1 py-0.5 pr-1.5 rounded-full text-xs bg-red-900/30 text-red-300">
                                 <x-ri-close-line class="size-3 mr-1" />
                                 {{ __('invoices.transaction_statuses.failed') }}
                             </span>

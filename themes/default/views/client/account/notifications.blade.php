@@ -1,12 +1,12 @@
-<div class="container mt-14">
+<div class="container mt-14 mb-20">
     <x-navigation.breadcrumb />
 
-    <div class="px-2">
+    <div class="mt-4">
         <!-- Configure push notifications -->
         @if($this->supportsPush())
-        <div class="bg-background-secondary rounded-lg p-4 mb-6" x-data="pushNotifications">
-            <h2 class="text-lg font-medium text-primary mb-2">{{ __('account.push_notifications') }}</h2>
-            <p class="text-base/70 mb-4">{{ __('account.push_notifications_description') }}</p>
+        <div class="bg-background-secondary border border-neutral rounded-lg p-5 mb-6" x-data="pushNotifications">
+            <h2 class="text-xs font-mono uppercase tracking-wider text-muted mb-2">{{ __('account.push_notifications') }}</h2>
+            <p class="text-sm text-muted mb-4">{{ __('account.push_notifications_description') }}</p>
             <x-button.primary type="button" class="!w-fit" @click="subscribe"
                 x-bind:disabled="subscriptionStatus !== 'not_subscribed'">
                 <x-ri-notification-line class="size-5" />
@@ -14,13 +14,13 @@
             </x-button.primary>
             <div x-show="subscriptionStatus !== 'unknown'">
                 <template x-if="subscriptionStatus === 'not_supported'">
-                    <p class="text-sm text-red-600">{{ __('account.push_status.not_supported') }}</p>
+                    <p class="text-sm text-red-500 mt-2">{{ __('account.push_status.not_supported') }}</p>
                 </template>
                 <template x-if="subscriptionStatus === 'denied'">
-                    <p class="text-sm text-red-600">{{ __('account.push_status.denied') }}</p>
+                    <p class="text-sm text-red-500 mt-2">{{ __('account.push_status.denied') }}</p>
                 </template>
                 <template x-if="subscriptionStatus === 'subscribed'">
-                    <p class="text-sm text-green-600">{{ __('account.push_status.subscribed') }}</p>
+                    <p class="text-sm text-green-500 mt-2">{{ __('account.push_status.subscribed') }}</p>
                 </template>
             </div>
         </div>
@@ -96,23 +96,23 @@
         </script>
         @endscript
         @endif
-        <div class="overflow-x-auto">
-            <table class="w-full bg-background-secondary rounded-lg">
+        <div class="overflow-x-auto bg-background-secondary border border-neutral rounded-lg">
+            <table class="w-full">
                 <thead>
-                    <tr class="border-b border-neutral/20">
-                        <th class="text-left py-4 px-6 text-primary font-medium">
+                    <tr class="border-b border-neutral">
+                        <th class="text-left py-4 px-6 font-semibold text-sm">
                             {{ __('account.notification') }}
-                            <p class="text-sm text-base/70 font-normal mt-1">
+                            <p class="text-xs text-muted font-normal mt-1">
                                 {{ __('account.notifications_description') }}
                             </p>
                         </th>
-                        <th class="text-center py-4 px-4 text-primary font-medium">
+                        <th class="text-center py-4 px-4 font-semibold text-sm">
                             <div class="flex items-center justify-center gap-2">
                                 <x-ri-mail-line class="size-4" />
                                 <span>{{ __('account.email_notifications') }}</span>
                             </div>
                         </th>
-                        <th class="text-center py-4 px-4 text-primary font-medium">
+                        <th class="text-center py-4 px-4 font-semibold text-sm">
                             <div class="flex items-center justify-center gap-2">
                                 <x-ri-notification-line class="size-4" />
                                 <span>{{ __('account.in_app_notifications') }}</span>
@@ -122,8 +122,8 @@
                 </thead>
                 <tbody x-data="{ preferences: $wire.entangle('preferences') }">
                     @foreach($this->notifications as $notification)
-                    <tr class="border-b border-neutral/10 hover:bg-background/50 transition-colors">
-                        <td class="py-4 px-6 text-base/70">
+                    <tr class="border-b border-neutral last:border-0 hover:bg-background transition-colors">
+                        <td class="py-4 px-6 text-sm text-muted">
                             {{ $notification->name }}
                         </td>
                         <td class="py-4 px-4">
