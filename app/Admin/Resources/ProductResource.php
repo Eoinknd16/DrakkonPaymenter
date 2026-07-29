@@ -111,7 +111,7 @@ class ProductResource extends Resource
                                         TextInput::make('name')->required(),
                                     ])
                                     ->placeholder('e.g. ARM shared pool'),
-                                Select::make('drakkon_status')
+				Select::make('drakkon_status')
                                     ->label('Availability status')
                                     ->options([
                                         'available' => 'Available',
@@ -120,6 +120,9 @@ class ProductResource extends Resource
                                     ->default('available')
                                     ->required()
                                     ->helperText('Use "Coming soon" for products not yet launched. Set Stock to 0 above to mark an already-launched product as out of stock.'),
+                                Checkbox::make('drakkon_featured')
+                                    ->label('Show "Most popular" badge')
+                                    ->default(false),
                             ]),
                         Tab::make('Pricing')
                             ->schema([self::plan()]),

@@ -30,6 +30,7 @@ class PublicProductController extends Controller
                     'in_stock' => $product->stock !== 0,
                     'launched' => $product->drakkon_status === 'available',
                     'infra' => $product->infraType?->name,
+                    'featured' => (bool) $product->drakkon_featured,
                     'specs' => $this->parseSpecs($product->description),
                 ];
             })->values();
