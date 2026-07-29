@@ -63,6 +63,9 @@ Route::group(['middleware' => ['web', 'auth', MustVerfiyEmail::class]], function
     Route::get('/services', Services\Index::class)->name('services');
     Route::get('/services/{service}', Services\Show::class)->name('services.show')->middleware('can:view,service');
     Route::get('/services/{service}/upgrade', Services\Upgrade::class)->name('services.upgrade')->middleware('can:view,service');
+    
+Route::get('/payment-intent/{invoice}', [\App\Http\Controllers\Drakkon\PaymentController::class, 'intent'])->name('payment-intent');
+
 
     // Own-account status endpoint for the Drakkon storefront dashboard.
     Route::get('/my-status', [MyStatusController::class, 'show'])->name('my-status');
