@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Drakkon\MyStatusController;
+use App\Http\Controllers\Drakkon\PublicProductController;
 use App\Http\Controllers\SocialLoginController;
 use App\Http\Controllers\TicketAttachmentController;
 use App\Http\Middleware\MustVerfiyEmail;
@@ -17,36 +19,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', Home::class)->name('home');
 
-Route::get('/public-products', function () {
-    $categories = \App\Models\Category::with(['products' => function ($q) {
-        $q->orderBy('sort');
-    }])->get();
-
-    $result = [];
-    foreach ($categories as $category) {
-        $result[$category->slug] = $category->products->map(function ($product) {
-            $desc = trim(strip_tags($product->description ?? ''));
-            $specs = [];
-            $lines = preg_split('/\r\n|\r|\n/', $desc);
-            foreach ($lines as $line) {
-                if (str_contains($line, ':')) {
-                    [$k, $v] = explode(':', $line, 2);
-                    $specs[] = ['key' => trim($k), 'value' => trim($v)];
-                }
-            }
-            return [
-                'name' => $product->name,
-                'slug' => $product->slug,
-                'price' => (string) $product->price()->formatted->price,
-                'available' => $product->stock !== 0 && $product->price()->available,
-                'specs' => $specs,
-                'description' => count($specs) === 0 ? $desc : null,
-            ];
-        })->values();
-    }
-
-    return response()->json($result);
-})->name('public-products');
+// Public, unauthenticated catalogue for the Drakkon storefront.
+Route::get('/public-products', [PublicProductController::class, 'index'])->name('public-products');
 
 // Destroy the session and log out the user.
 // auth()->logout();
@@ -76,6 +50,9 @@ Route::group(['middleware' => ['web', 'auth', MustVerfiyEmail::class]], function
     Route::get('/services', Services\Index::class)->name('services');
     Route::get('/services/{service}', Services\Show::class)->name('services.show')->middleware('can:view,service');
     Route::get('/services/{service}/upgrade', Services\Upgrade::class)->name('services.upgrade')->middleware('can:view,service');
+
+    // Own-account status endpoint for the Drakkon storefront dashboard.
+    Route::get('/my-status', [MyStatusController::class, 'show'])->name('my-status');
 });
 
 Route::group(['middleware' => ['web', 'auth']], function () {
