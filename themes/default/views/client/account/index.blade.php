@@ -1,8 +1,7 @@
-<div class="container mt-14">
+<div class="container mt-14 mb-20">
     <x-navigation.breadcrumb />
-    <div class="px-2">
-
-        <div class="grid md:grid-cols-2 gap-3">
+    <div class="bg-background-secondary border border-neutral p-6 rounded-lg mt-4">
+        <div class="grid md:grid-cols-2 gap-4">
 
             <x-form.input name="first_name" type="text" :label="__('general.input.first_name')"
                 :placeholder="__('general.input.first_name_placeholder')" wire:model="first_name" required dirty />
@@ -15,8 +14,7 @@
             <x-form.properties :custom_properties="$custom_properties" :properties="$properties" dirty />
         </div>
 
-
-        <x-button.primary wire:click="submit" class="w-full mt-4">
+        <x-button.primary wire:click="submit" class="w-full mt-5">
             {{ __('general.update') }}
         </x-button.primary>
     </div>

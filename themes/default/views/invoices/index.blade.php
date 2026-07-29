@@ -1,19 +1,19 @@
-<div class="container mt-14 space-y-4">
+<div class="container mt-14 mb-20 space-y-3">
     <x-navigation.breadcrumb />
 
     @forelse ($invoices as $invoice)
     <a href="{{ route('invoices.show', $invoice) }}" wire:navigate>
-        <div class="bg-background-secondary hover:bg-background-secondary/80 border border-neutral p-4 rounded-lg mb-4">
+        <div class="bg-background-secondary border border-neutral hover:border-primary transition p-4 rounded-lg">
         <div class="flex items-center justify-between mb-2">
             <div class="flex items-center gap-3">
-            <div class="bg-secondary/10 p-2 rounded-lg">
-                <x-ri-bill-line class="size-5 text-secondary" />
+            <div class="bg-background p-2 rounded-lg border border-neutral">
+                <x-ri-bill-line class="size-5 text-primary" />
             </div>
-            <span class="font-medium">{{ !$invoice->number && config('settings.invoice_proforma', false) ? __('invoices.proforma_invoice', ['id' => $invoice->id]) : __('invoices.invoice', ['id' => $invoice->number]) }}</span>
-            <span class="text-base/50 font-semibold">
-                <x-ri-circle-fill class="size-1 text-base/20" />
+            <span class="font-semibold">{{ !$invoice->number && config('settings.invoice_proforma', false) ? __('invoices.proforma_invoice', ['id' => $invoice->id]) : __('invoices.invoice', ['id' => $invoice->number]) }}</span>
+            <span class="text-muted">
+                <x-ri-circle-fill class="size-1" />
             </span>
-            <span class="text-base text-sm">{{ $invoice->formattedTotal }}</span>
+            <span class="text-muted text-sm">{{ $invoice->formattedTotal }}</span>
             </div>
             <div class="size-5 rounded-md p-0.5
                 @if ($invoice->status == 'paid') text-success bg-success/20
@@ -30,13 +30,13 @@
             </div>
         </div>
         @foreach ($invoice->items as $item)
-            <p class="text-base text-sm">Item(s): {{ $item->description }} ({{ __('invoices.invoice_date')}}: {{ $invoice->created_at->format('d M Y') }})</p>
+            <p class="text-muted text-sm">Item(s): {{ $item->description }} ({{ __('invoices.invoice_date')}}: {{ $invoice->created_at->format('d M Y') }})</p>
         @endforeach
         </div>
     </a>
     @empty
     <div class="bg-background-secondary border border-neutral p-4 rounded-lg">
-        <p class="text-base text-sm">{{ __('invoices.no_invoices') }}</p>
+        <p class="text-muted text-sm">{{ __('invoices.no_invoices') }}</p>
     </div>
     @endforelse
 

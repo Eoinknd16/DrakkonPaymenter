@@ -1,19 +1,25 @@
-<div class="container mt-14 space-y-4">
+<div class="container mt-14 mb-20 space-y-3">
     <x-navigation.breadcrumb />
     @forelse ($services as $service)
     <a href="{{ route('services.show', $service) }}" wire:navigate>
-        <div class="bg-background-secondary hover:bg-background-secondary/80 border border-neutral p-4 rounded-lg mb-4">
+        <div class="bg-background-secondary border border-neutral hover:border-primary transition p-4 rounded-lg">
         <div class="flex items-center justify-between mb-2">
             <div class="flex items-center gap-3">
-            <div class="bg-secondary/10 p-2 rounded-lg">
-                <x-ri-instance-line class="size-5 text-secondary" />
+            <div class="bg-background p-2 rounded-lg border border-neutral">
+                <x-ri-instance-line class="size-5 text-primary" />
             </div>
-            <span class="font-medium">{{ $service->label }}</span>
+            <span class="font-semibold">{{ $service->label }}</span>
+            @if($service->pterodactyl_id && isset($service->pterodactyl_data['is_online']))
+            <span class="flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider px-2 py-1 rounded {{ $service->pterodactyl_data['is_online'] ? 'bg-green-900/30 text-green-300' : 'bg-red-900/40 text-red-300' }}">
+                <span class="size-1.5 rounded-full {{ $service->pterodactyl_data['is_online'] ? 'bg-green-400' : 'bg-red-400' }}"></span>
+                {{ $service->pterodactyl_data['is_online'] ? 'Online' : 'Offline' }}
+            </span>
+            @endif
             </div>
             <div class="size-5 rounded-md p-0.5
-                @if ($service->status == 'active') text-success bg-success/20 
+                @if ($service->status == 'active') text-success bg-success/20
                 @elseif($service->status == 'suspended' || $service->status == 'cancelled') text-inactive bg-inactive/20
-                @else text-warning bg-warning/20 
+                @else text-warning bg-warning/20
                 @endif">
                 @if ($service->status == 'active')
                     <x-ri-checkbox-circle-fill />
@@ -24,7 +30,7 @@
                 @endif
             </div>
         </div>
-        <div class="text-base text-sm flex gap-1">
+        <div class="text-muted text-sm flex gap-1">
             {{
                 in_array($service->plan->type, ['recurring']) ?  __('services.every_period', [
                 'period' => $service->plan->billing_period > 1 ? $service->plan->billing_period : '',
@@ -32,7 +38,7 @@
                 $service->plan->billing_period)
                 ]) : '' }}
                 @if($service->expires_at && $service->expires_at > now())
-                -  {{ __('services.renews_in') }} 
+                -  {{ __('services.renews_in') }}
                 <x-tooltip :message="$service->expires_at->format('M d, Y')">
                     {{ $service->expires_at->longAbsoluteDiffForHumans() }}
                 </x-tooltip>
@@ -42,7 +48,7 @@
     </a>
     @empty
     <div class="bg-background-secondary border border-neutral p-4 rounded-lg">
-        <p class="text-base text-sm">{{ __('services.no_services') }}</p>
+        <p class="text-muted text-sm">{{ __('services.no_services') }}</p>
     </div>
     @endforelse
 

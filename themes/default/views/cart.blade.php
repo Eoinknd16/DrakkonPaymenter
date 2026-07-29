@@ -1,27 +1,27 @@
-<div class="container mt-14">
+<div class="container mt-14 mb-20">
     <div class="flex flex-col md:grid md:grid-cols-4 gap-8">
         <div class="flex flex-col col-span-3 gap-4">
             @if (Cart::items()->count() === 0)
-            <h1 class="text-2xl font-semibold">
+            <h1 class="text-xl font-semibold text-muted">
                 {{ __('product.empty_cart') }}
             </h1>
             @endif
             @foreach (Cart::items() as $item)
-            <div class="flex flex-row justify-between w-full bg-background-secondary p-3 rounded-md border border-neutral">
+            <div class="flex flex-row justify-between w-full bg-background-secondary p-4 rounded-lg border border-neutral">
                 <div class="flex flex-col gap-1">
-                    <h2 class="text-2xl font-semibold">
+                    <h2 class="text-lg font-bold">
                         {{ $item->product->name }}
                     </h2>
-                    <p class="text-sm">
+                    <p class="text-sm text-muted">
                         @foreach ($item->config_options as $option)
                         {{ $option['option_name'] }}: {{ $option['value_name'] }}<br>
                         @endforeach
                     </p>
                 </div>
                 <div class="flex flex-col justify-between items-end gap-4">
-                    <h3 class="text-xl font-semibold p-1">
+                    <h3 class="text-lg font-bold p-1">
                         {{ $item->price->format($item->price->total * $item->quantity) }} @if ($item->quantity > 1)
-                        ({{ $item->price }} each)
+                        <span class="text-sm font-normal text-muted">({{ $item->price }} each)</span>
                         @endif
                     </h3>
                     <div class="flex flex-row gap-2">
@@ -59,10 +59,10 @@
         </div>
         <div class="flex flex-col gap-4">
             @if (Cart::items()->count() > 0)
-            <div class="flex flex-col gap-2 w-full col-span-1 bg-background-secondary p-3 rounded-md border border-neutral">
-                <h2 class="text-2xl font-semibold mb-3">
+            <div class="flex flex-col gap-2 w-full col-span-1 bg-background-secondary p-5 rounded-lg border border-neutral">
+                <div class="text-xs font-mono uppercase tracking-wider text-muted mb-2">
                     {{ __('product.order_summary') }}
-                </h2>
+                </div>
                 <div class="font-semibold flex items-end gap-2">
                     @if(!$coupon)
                     <x-form.input wire:model="coupon" name="coupon" label="Coupon" />
@@ -81,19 +81,19 @@
                     </div>
                     @endif
                 </div>
-                <div class="font-semibold flex justify-between">
+                <div class="font-medium flex justify-between text-sm text-muted">
                     <h4>{{ __('invoices.subtotal') }}:</h4> {{ $total->format($total->subtotal) }}
                 </div>
                 @if ($total->tax > 0)
-                <div class="font-semibold flex justify-between">
+                <div class="font-medium flex justify-between text-sm text-muted">
                     <h4>{{ \App\Classes\Settings::tax()->name }} ({{ \App\Classes\Settings::tax()->rate }}%):</h4> {{ $total->format($total->tax) }}
                 </div>
                 @endif
-                <div class="text-lg font-semibold flex justify-between mt-1">
+                <div class="text-xl font-bold flex justify-between border-t border-neutral pt-3 mt-1">
                     <h4>{{ __('invoices.total') }}:</h4> {{ $total->format($total->total) }}
                 </div>
 
-                <div class="flex flex-col gap-2 w-full col-span-1">
+                <div class="flex flex-col gap-2 w-full col-span-1 mt-2">
                     @if(config('settings.tos'))
                     <x-form.checkbox wire:model="tos" name="tos">
                         {{ __('product.tos') }}

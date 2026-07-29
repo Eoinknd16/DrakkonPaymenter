@@ -61,7 +61,6 @@
 
                 <div class="items-center hidden md:flex mr-1">
                     <livewire:components.locale-switch />
-                    <x-theme-toggle />
                 </div>
 
                 @if(auth()->check())

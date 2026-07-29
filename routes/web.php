@@ -17,6 +17,37 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', Home::class)->name('home');
 
+Route::get('/public-products', function () {
+    $categories = \App\Models\Category::with(['products' => function ($q) {
+        $q->orderBy('sort');
+    }])->get();
+
+    $result = [];
+    foreach ($categories as $category) {
+        $result[$category->slug] = $category->products->map(function ($product) {
+            $desc = trim(strip_tags($product->description ?? ''));
+            $specs = [];
+            $lines = preg_split('/\r\n|\r|\n/', $desc);
+            foreach ($lines as $line) {
+                if (str_contains($line, ':')) {
+                    [$k, $v] = explode(':', $line, 2);
+                    $specs[] = ['key' => trim($k), 'value' => trim($v)];
+                }
+            }
+            return [
+                'name' => $product->name,
+                'slug' => $product->slug,
+                'price' => (string) $product->price()->formatted->price,
+                'available' => $product->stock !== 0 && $product->price()->available,
+                'specs' => $specs,
+                'description' => count($specs) === 0 ? $desc : null,
+            ];
+        })->values();
+    }
+
+    return response()->json($result);
+})->name('public-products');
+
 // Destroy the session and log out the user.
 // auth()->logout();
 // Authorization routes

@@ -47,7 +47,7 @@
             });
         },
         get isDark() {
-            return this.theme === 'dark' || (this.theme === 'system' && this.systemDark);
+            return true;
         }
     }"
     :class="{'dark': isDark}"
@@ -70,6 +70,20 @@
         </div>
         <x-impersonating />
     </div>
+
+
+<script>
+    function notifyParentPath() {
+        try {
+            window.parent.postMessage({ type: 'paymenter-path', path: window.location.pathname + window.location.search }, 'https://drakkon-hosting.com');
+        } catch (e) {}
+    }
+    document.addEventListener('livewire:navigated', notifyParentPath);
+    document.addEventListener('DOMContentLoaded', notifyParentPath);
+</script>
+
+
+
     @livewireScriptConfig
     {!! hook('footer') !!}
 </body>
