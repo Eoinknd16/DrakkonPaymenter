@@ -8,7 +8,7 @@ use Illuminate\Http\JsonResponse;
 
 class PublicProductController extends Controller
 {
-    /**
+    use \App\Traits\Drakkon\ParsesProductSpecs;    /**
      * Public, unauthenticated catalogue of every category's products,
      * with display specs parsed out of the product description field.
      * Consumed by the Drakkon storefront's pricing cards.
@@ -44,28 +44,4 @@ class PublicProductController extends Controller
      * spec rows. Falls back to plain prose (specs empty) if no colon-separated
      * lines are found.
      */
-    private function parseSpecs(?string $rawDescription): array
-    {
-        if (! $rawDescription) {
-            return [];
-        }
-
-        // Convert HTML block breaks into real newlines before stripping tags,
-        // otherwise separate lines get squashed together with no separator.
-        $normalized = preg_replace('/<br\s*\/?>|<\/p>|<\/div>|<\/li>/i', "\n", $rawDescription);
-        $plainText = trim(strip_tags($normalized));
-
-        $specs = [];
-        $lines = preg_split('/\r\n|\r|\n/', $plainText);
-
-        foreach ($lines as $line) {
-            $line = trim($line);
-            if ($line !== '' && str_contains($line, ':')) {
-                [$key, $value] = explode(':', $line, 2);
-                $specs[] = ['key' => trim($key), 'value' => trim($value)];
-            }
-        }
-
-        return $specs;
-    }
 }

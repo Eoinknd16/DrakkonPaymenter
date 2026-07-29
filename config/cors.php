@@ -1,7 +1,7 @@
 <?php
 return [
-    'paths' => ['api/*', 'sanctum/csrf-cookie', 'my-status', 'public-products'],
-    'allowed_methods' => ['GET'],
+    'paths' => ['api/*', 'sanctum/csrf-cookie', 'my-status', 'public-products', 'cart-data', 'cart-data/*', 'quick-add'],
+    'allowed_methods' => ['GET', 'POST'],
     'allowed_origins' => ['https://drakkon-hosting.com'],
     'allowed_origins_patterns' => [],
     'allowed_headers' => ['*'],
