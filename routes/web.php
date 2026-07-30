@@ -67,7 +67,7 @@ Route::group(['middleware' => ['web', 'auth', MustVerfiyEmail::class]], function
     
 Route::get('/payment-intent/{invoice}', [\App\Http\Controllers\Drakkon\PaymentController::class, 'intent'])->name('payment-intent');
 
-
+Route::post('/invoice-data/{invoice}/cancel', [\App\Http\Controllers\Drakkon\CheckoutController::class, 'cancel'])->name('invoice-data.cancel');
     // Own-account status endpoint for the Drakkon storefront dashboard.
     Route::get('/my-status', [MyStatusController::class, 'show'])->name('my-status');
 });

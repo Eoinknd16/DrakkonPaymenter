@@ -185,4 +185,55 @@ class CheckoutController extends Controller
             return response()->json(['error' => 'An error occurred while processing your order. Please try again later.'], 500);
         }
     }
+
+/**
+     * Cancels a pending invoice the user decided not to pay: restores any
+     * stock that was reserved, marks the associated services and the
+     * invoice itself as cancelled. Only ever touches invoices that are
+     * still pending and belong to the requesting user.
+     */
+    public function cancel(Request $request, Invoice $invoice): JsonResponse
+    {
+        if ($invoice->user_id !== Auth::id()) {
+            abort(403);
+        }
+
+        if ($invoice->status !== Invoice::STATUS_PENDING) {
+            return response()->json(['error' => 'not_cancellable'], 422);
+        }
+
+        DB::beginTransaction();
+
+        try {
+            foreach ($invoice->items as $item) {
+                if ($item->reference_type !== Service::class) {
+                    continue;
+                }
+
+                $service = Service::find($item->reference_id);
+                if (! $service) {
+                    continue;
+                }
+
+                if ($service->product && $service->product->stock !== null) {
+                    $service->product->increment('stock', $service->quantity);
+                }
+
+                $service->status = Service::STATUS_CANCELLED;
+                $service->save();
+            }
+
+            $invoice->status = Invoice::STATUS_CANCELLED;
+            $invoice->save();
+
+            DB::commit();
+
+            return response()->json(['cancelled' => true]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            report($e);
+            return response()->json(['error' => 'Could not cancel this invoice. Please try again.'], 500);
+        }
+    }
+
 }
