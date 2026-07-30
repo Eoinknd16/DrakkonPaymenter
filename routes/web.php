@@ -72,6 +72,20 @@ Route::post('/invoice-data/{invoice}/cancel', [\App\Http\Controllers\Drakkon\Che
     Route::get('/my-status', [MyStatusController::class, 'show'])->name('my-status');
 });
 
+Route::group(['prefix' => 'security-data'], function () {
+        Route::get('/', [\App\Http\Controllers\Drakkon\SecurityController::class, 'index'])->name('security-data.index');
+        Route::post('/change-password', [\App\Http\Controllers\Drakkon\SecurityController::class, 'changePassword'])->name('security-data.change-password');
+        Route::post('/2fa/start', [\App\Http\Controllers\Drakkon\SecurityController::class, 'startTwoFactor'])->name('security-data.2fa-start');
+        Route::post('/2fa/confirm', [\App\Http\Controllers\Drakkon\SecurityController::class, 'confirmTwoFactor'])->name('security-data.2fa-confirm');
+        Route::post('/2fa/disable', [\App\Http\Controllers\Drakkon\SecurityController::class, 'disableTwoFactor'])->name('security-data.2fa-disable');
+        Route::post('/sessions/{sessionId}/logout', [\App\Http\Controllers\Drakkon\SecurityController::class, 'logoutSession'])->name('security-data.logout-session');
+    });
+
+Route::group(['prefix' => 'notification-data'], function () {
+        Route::get('/', [\App\Http\Controllers\Drakkon\NotificationController::class, 'index'])->name('notification-data.index');
+        Route::post('/save', [\App\Http\Controllers\Drakkon\NotificationController::class, 'save'])->name('notification-data.save');
+    });
+
 Route::group(['middleware' => ['web', 'auth']], function () {
     Route::get('/account', Client\Account::class)->name('account');
     Route::get('/account/security', Client\Security::class)->name('account.security');

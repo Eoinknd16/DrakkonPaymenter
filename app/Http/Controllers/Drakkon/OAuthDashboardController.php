@@ -41,7 +41,7 @@ $services = $user->services()->where('status', 'active')->get()->map(function ($
         });
         $invoices = $user->invoices()
             ->orderBy('created_at', 'desc')
-            ->limit(5)
+            ->limit(50)
             ->get()
             ->map(function ($invoice) {
                 return [

@@ -41,6 +41,10 @@ $middleware->validateCsrfTokens(except: [
             'cart-data/*',
             'checkout-data',
 	    'invoice-data/*',
+	    'security-data',
+            'security-data/*',
+	    'notification-data',
+            'notification-data/*',
         ]);
 
  })
