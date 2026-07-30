@@ -18,20 +18,27 @@ class OAuthDashboardController extends Controller
     {
         $user = Auth::user();
 
-        $services = $user->services()
-            ->where('status', 'active')
-            ->get()
-            ->map(function ($service) {
-                return [
-                    'id' => $service->id,
-                    'label' => $service->label,
-                    'has_server' => (bool) $service->pterodactyl_id,
-                    'online' => ($service->pterodactyl_id && isset($service->pterodactyl_data['is_online']))
-                        ? (bool) $service->pterodactyl_data['is_online']
-                        : null,
-                ];
-            });
+$services = $user->services()->where('status', 'active')->get()->map(function ($service) {
+            $panelUrl = null;
+            try {
+                $actions = \App\Helpers\ExtensionHelper::getActions($service);
+                foreach ($actions as $action) {
+                    if (($action['type'] ?? null) === 'button' && isset($action['url'])) {
+                        $panelUrl = $action['url'];
+                        break;
+                    }
+                }
+            } catch (\Exception $e) {
+                // No linked server yet, or Panel unreachable.
+            }
 
+            return [
+                'id' => $service->id,
+                'label' => $service->label,
+                'has_server' => $panelUrl !== null,
+                'panel_url' => $panelUrl,
+            ];
+        });
         $invoices = $user->invoices()
             ->orderBy('created_at', 'desc')
             ->limit(5)
