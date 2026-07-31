@@ -86,6 +86,12 @@ Route::group(['prefix' => 'notification-data'], function () {
         Route::post('/save', [\App\Http\Controllers\Drakkon\NotificationController::class, 'save'])->name('notification-data.save');
     });
 
+Route::group(['prefix' => 'payment-method-data'], function () {
+        Route::get('/', [\App\Http\Controllers\Drakkon\PaymentMethodController::class, 'index'])->name('payment-method-data.index');
+        Route::post('/setup-intent', [\App\Http\Controllers\Drakkon\PaymentMethodController::class, 'setupIntent'])->name('payment-method-data.setup-intent');
+        Route::post('/{ulid}/remove', [\App\Http\Controllers\Drakkon\PaymentMethodController::class, 'remove'])->name('payment-method-data.remove');
+    });
+
 Route::group(['middleware' => ['web', 'auth']], function () {
     Route::get('/account', Client\Account::class)->name('account');
     Route::get('/account/security', Client\Security::class)->name('account.security');
