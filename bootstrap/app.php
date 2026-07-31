@@ -47,6 +47,8 @@ $middleware->validateCsrfTokens(except: [
             'notification-data/*',
 	    'payment-method-data',
             'payment-method-data/*',
+	    'backup-data',
+            'backup-data/*',
         ]);
 
  })

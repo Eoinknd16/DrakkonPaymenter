@@ -92,6 +92,10 @@ Route::post('/invoice-data/{invoice}/cancel', [\App\Http\Controllers\Drakkon\Che
         Route::post('/setup-intent', [\App\Http\Controllers\Drakkon\PaymentMethodController::class, 'setupIntent'])->name('payment-method-data.setup-intent');
         Route::post('/{ulid}/remove', [\App\Http\Controllers\Drakkon\PaymentMethodController::class, 'remove'])->name('payment-method-data.remove');
     });
+	Route::group(['prefix' => 'backup-data', 'middleware' => ['web', 'auth']], function () {
+    Route::get('/my-services', [\App\Http\Controllers\Drakkon\BackupController::class, 'myServices'])->name('backup-data.my-services');
+    Route::post('/upload-restore', [\App\Http\Controllers\Drakkon\BackupController::class, 'uploadRestore'])->name('backup-data.upload-restore');
+});
 
 Route::group(['middleware' => ['web', 'auth']], function () {
     Route::get('/account', Client\Account::class)->name('account');
