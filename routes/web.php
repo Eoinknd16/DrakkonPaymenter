@@ -72,7 +72,7 @@ Route::post('/invoice-data/{invoice}/cancel', [\App\Http\Controllers\Drakkon\Che
     Route::get('/my-status', [MyStatusController::class, 'show'])->name('my-status');
 });
 
-Route::group(['prefix' => 'security-data'], function () {
+	Route::group(['prefix' => 'security-data', 'middleware' => ['web', 'auth']], function () {
         Route::get('/', [\App\Http\Controllers\Drakkon\SecurityController::class, 'index'])->name('security-data.index');
         Route::post('/change-password', [\App\Http\Controllers\Drakkon\SecurityController::class, 'changePassword'])->name('security-data.change-password');
         Route::post('/2fa/start', [\App\Http\Controllers\Drakkon\SecurityController::class, 'startTwoFactor'])->name('security-data.2fa-start');
@@ -81,12 +81,12 @@ Route::group(['prefix' => 'security-data'], function () {
         Route::post('/sessions/{sessionId}/logout', [\App\Http\Controllers\Drakkon\SecurityController::class, 'logoutSession'])->name('security-data.logout-session');
     });
 
-Route::group(['prefix' => 'notification-data'], function () {
+	Route::group(['prefix' => 'notification-data', 'middleware' => ['web', 'auth']], function () {
         Route::get('/', [\App\Http\Controllers\Drakkon\NotificationController::class, 'index'])->name('notification-data.index');
         Route::post('/save', [\App\Http\Controllers\Drakkon\NotificationController::class, 'save'])->name('notification-data.save');
     });
 
-Route::group(['prefix' => 'payment-method-data'], function () {
+	Route::group(['prefix' => 'payment-method-data', 'middleware' => ['web', 'auth']], function () {
         Route::get('/', [\App\Http\Controllers\Drakkon\PaymentMethodController::class, 'index'])->name('payment-method-data.index');
         Route::post('/setup-intent', [\App\Http\Controllers\Drakkon\PaymentMethodController::class, 'setupIntent'])->name('payment-method-data.setup-intent');
         Route::post('/{ulid}/remove', [\App\Http\Controllers\Drakkon\PaymentMethodController::class, 'remove'])->name('payment-method-data.remove');
