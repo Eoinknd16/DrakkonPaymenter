@@ -74,7 +74,8 @@ Route::post('/invoice-data/{invoice}/cancel', [\App\Http\Controllers\Drakkon\Che
 
 	Route::group(['prefix' => 'security-data', 'middleware' => ['web', 'auth']], function () {
         Route::get('/', [\App\Http\Controllers\Drakkon\SecurityController::class, 'index'])->name('security-data.index');
-        Route::post('/change-password', [\App\Http\Controllers\Drakkon\SecurityController::class, 'changePassword'])->name('security-data.change-password');
+        Route::post('/logout', [\App\Http\Controllers\Drakkon\SecurityController::class, 'logout'])->name('security-data.logout');
+	Route::post('/change-password', [\App\Http\Controllers\Drakkon\SecurityController::class, 'changePassword'])->name('security-data.change-password');
         Route::post('/2fa/start', [\App\Http\Controllers\Drakkon\SecurityController::class, 'startTwoFactor'])->name('security-data.2fa-start');
         Route::post('/2fa/confirm', [\App\Http\Controllers\Drakkon\SecurityController::class, 'confirmTwoFactor'])->name('security-data.2fa-confirm');
         Route::post('/2fa/disable', [\App\Http\Controllers\Drakkon\SecurityController::class, 'disableTwoFactor'])->name('security-data.2fa-disable');

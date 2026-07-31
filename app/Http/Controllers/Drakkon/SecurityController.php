@@ -97,6 +97,26 @@ class SecurityController extends Controller
         return response()->json(['success' => true]);
     }
 
+
+    public function logout(): JsonResponse
+    {
+        if (session()->has('user_session')) {
+            $token = \App\Models\UserSession::firstWhere('ulid', session('user_session'));
+            if ($token) {
+                $token->delete();
+            }
+        }
+        session()->invalidate();
+        session()->regenerateToken();
+        cookie()->queue(cookie()->forget('paymenter_remember'));
+        Auth::logout();
+
+        return response()->json(['success' => true]);
+    }
+
+
+
+
     public function logoutSession(Request $request, string $sessionId): JsonResponse
     {
         $session = UserSession::where('ulid', $sessionId)->first();
