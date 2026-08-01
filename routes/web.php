@@ -93,12 +93,16 @@ Route::post('/invoice-data/{invoice}/cancel', [\App\Http\Controllers\Drakkon\Che
         Route::post('/{ulid}/remove', [\App\Http\Controllers\Drakkon\PaymentMethodController::class, 'remove'])->name('payment-method-data.remove');
     });
 	Route::group(['prefix' => 'backup-data', 'middleware' => ['web', 'auth']], function () {
-	Route::get('/panel-account-data', [\App\Http\Controllers\Drakkon\PanelAccountController::class, 'credentials'])->middleware(['web', 'auth'])->name('panel-account-data');
 
     Route::get('/my-services', [\App\Http\Controllers\Drakkon\BackupController::class, 'myServices'])->name('backup-data.my-services');
     Route::post('/upload-restore', [\App\Http\Controllers\Drakkon\BackupController::class, 'uploadRestore'])->name('backup-data.upload-restore');
 });
-
+Route::get('/panel-account-data', [\App\Http\Controllers\Drakkon\PanelAccountController::class, 'credentials'])->middleware(['web', 'auth'])->name('panel-account-data');
+Route::group(['prefix' => 'power-data', 'middleware' => ['web', 'auth']], function () {
+    Route::get('/{service}/status', [\App\Http\Controllers\Drakkon\PowerController::class, 'status'])->name('power-data.status');
+    Route::post('/{service}/start', [\App\Http\Controllers\Drakkon\PowerController::class, 'start'])->name('power-data.start');
+    Route::post('/{service}/stop', [\App\Http\Controllers\Drakkon\PowerController::class, 'stop'])->name('power-data.stop');
+});
 Route::group(['middleware' => ['web', 'auth']], function () {
     Route::get('/account', Client\Account::class)->name('account');
     Route::get('/account/security', Client\Security::class)->name('account.security');
