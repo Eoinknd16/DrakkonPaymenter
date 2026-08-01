@@ -32,12 +32,32 @@ $services = $user->services()->where('status', 'active')->get()->map(function ($
                 // No linked server yet, or Panel unreachable.
             }
 
+	$connectAddress = null;
+            try {
+                $detailsResponse = \Illuminate\Support\Facades\Http::withToken('ptla_8s0IwaB9nBPwI5nMrsKbTy1D3tQvHleLc6DhY51oZil')
+                    ->get('https://panel.drakkon-hosting.com/api/application/servers/external/' . $service->id . '?include=allocations');
+
+                if ($detailsResponse->successful()) {
+                    $allocation = $detailsResponse->json('attributes.relationships.allocations.data.0.attributes');
+                    if ($allocation) {
+                        $ip = $allocation['alias'] ?: $allocation['ip'];
+                        $connectAddress = $ip . ':' . $allocation['port'];
+                    }
+                }
+            } catch (\Exception $e) {
+                // Leave connectAddress null if this fails.
+            }
+
             return [
                 'id' => $service->id,
                 'label' => $service->label,
                 'has_server' => $panelUrl !== null,
                 'panel_url' => $panelUrl,
+                'connect_address' => $connectAddress,
             ];
+
+
+
         });
         $invoices = $user->invoices()
             ->orderBy('created_at', 'desc')
